@@ -224,3 +224,14 @@ No CMS. File-based only.
 - Run the Auth.js Supabase SQL migration in the Supabase SQL editor before running the app
 - `SUPABASE_SERVICE_ROLE_KEY` is server-side only — never reference it in any file with `'use client'` or expose it via a public API route
 - Do not use `next-auth@4` — use Auth.js v5 (`next-auth@5` beta), which is the current standard for App Router
+
+---
+
+## Decisions Made During Setup
+
+- Next.js was pinned to the latest available `14.2.x` patch line to stay on Next 14 while avoiding the older scaffolded patch.
+- Auth.js was implemented with `next-auth@5.0.0-beta.31`, which is the current v5 beta line available on npm.
+- SAML was wired with Auth.js' built-in `boxyhq-saml` provider, using a fixed `AUTH_SAML_PRODUCT` value and domain lookup from the login page.
+- The MDX blog uses `next-mdx-remote` for file-based `.mdx` rendering from `content/blog/`.
+- The Supabase adapter is enabled only when `NEXT_PUBLIC_SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` are configured, so the app can still build in environments without secrets.
+- Prisma was pinned to `6.9.0` because the workspace Node version is `23.11.0`, while Prisma `7.x` does not support Node 23.
